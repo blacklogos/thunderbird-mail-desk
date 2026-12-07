@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cài đặt Mail Desk</title>
+  <meta name="description" content="Thiết lập Mail Desk: chọn địa chỉ nhận mail, tạo danh tính gửi, đặt tên kênh.">
+  <link rel="stylesheet" href="setup.css?v=0.5.1">
+  <script type="module" src="setup.js"></script>
+</head>
+<body>
+  <main class="wizard">
+    <header>
+      <h1>Cài đặt Mail Desk</h1>
+      <ol id="steps" aria-label="Các bước"></ol>
+    </header>
+    <section class="panel" aria-labelledby="title">
+      <h2 id="title">Tài khoản</h2>
+      <div id="body"><p class="muted">Đang đọc tài khoản…</p></div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <footer id="actions"></footer>
+    </section>
+  </main>
+  <noscript>Mail Desk cần JavaScript để chạy.</noscript>
+</body>
+</html>

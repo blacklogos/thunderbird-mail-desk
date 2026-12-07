@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Mail Desk</title>
+  <meta name="description" content="Mail Desk: email threads as channels, chat and a status board inside Thunderbird.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="desk.css?v=0.5.1">
+  <script type="module" src="desk.js"></script>
+</head>
+<body>
+  <nav id="channels" aria-label="Channels">
+    <h1>Mail Desk</h1>
+    <ul id="smart-list" aria-label="Theo dõi"></ul>
+    <ul id="channel-list"></ul>
+    <p id="error" class="error" hidden></p>
+    <button id="settings" class="ghost">Cài đặt</button>
+    <p class="hint">Shift-click chọn một dải, ⌘-click chọn từng thẻ, kéo sang cột khác để đổi trạng thái.</p>
+  </nav>
+
+  <section id="threads" aria-label="Threads">
+    <header class="bar">
+      <strong id="channel-title">Chọn một kênh</strong>
+      <div class="seg" role="tablist">
+        <button data-view="chat" class="on" role="tab">Chat</button>
+        <button data-view="board" role="tab">Board</button>
+      </div>
+      <button id="refresh" class="ghost" title="Tải lại kênh này">Tải lại</button>
+    </header>
+    <div class="filter-row">
+    <div id="filters" class="seg small">
+      <button data-filter="all" class="on">Tất cả</button>
+      <button data-filter="open">Open</button>
+      <button data-filter="waiting">Waiting</button>
+      <button data-filter="done">Done</button>
+    </div>
+    <button id="show-bulk" class="ghost toggle" hidden title="Mail có List-Unsubscribe hoặc List-Id: ẩn khỏi kênh, bấm để hiện">Newsletter</button>
+    </div>
+    <div id="bulk-bar" hidden></div>
+    <ul id="thread-list"></ul>
+    <div id="board" hidden>
+      <div class="col" data-status="open"><header><h2>Open</h2><span class="measured n"></span></header><ul></ul></div>
+      <div class="col" data-status="waiting"><header><h2>Waiting</h2><span class="measured n"></span></header><ul></ul></div>
+      <div class="col" data-status="done"><header><h2>Done</h2><span class="measured n"></span></header><ul></ul></div>
+    </div>
+  </section>
+
+  <main id="conversation" aria-label="Conversation">
+    <header class="bar">
+      <div>
+        <strong id="conv-subject">Chưa chọn thread</strong>
+        <div id="conv-meta" class="meta"></div>
+      </div>
+      <button id="compact" class="ghost toggle" title="Gọn: bỏ lời chào, chữ ký, nối dòng bị ngắt. Bấm để xem nguyên văn">Gọn</button>
+      <select id="snooze" hidden aria-label="Hoãn thread">
+        <option value="">Hoãn…</option>
+      </select>
+      <button id="to-chat" class="ghost" hidden title="Gom mọi mail cùng chủ đề vào kênh ★ Chats, kể cả mail cũ">Chuyển thành chat</button>
+      <div id="status-buttons" class="seg small" hidden>
+        <button data-status="open">Open</button>
+        <button data-status="waiting">Waiting</button>
+        <button data-status="done">Done</button>
+      </div>
+    </header>
+    <ol id="bubbles"></ol>
+    <footer id="composer" hidden>
+      <div class="composer-head">
+        <div id="composer-mode" class="seg small" role="tablist" aria-label="Loại nội dung">
+          <button class="on" data-mode="reply" role="tab">Trả lời</button>
+          <button data-mode="note" role="tab">Ghi chú</button>
+        </div>
+        <button id="save-snippet" class="ghost" hidden>Lưu làm mẫu</button>
+      </div>
+      <ul id="snippet-menu" role="listbox" aria-label="Câu trả lời mẫu" hidden></ul>
+      <div class="compose-row">
+        <textarea id="reply-text" rows="3" placeholder="Viết trả lời… (⌘↵ mở cửa sổ soạn thư, bạn tự bấm Send)"></textarea>
+        <button id="reply-btn">Soạn trả lời</button>
+      </div>
+    </footer>
+  </main>
+
+  <aside id="contact" aria-label="Người gửi" hidden>
+    <div class="who">
+      <span id="contact-avatar" class="avatar" aria-hidden="true"></span>
+      <div>
+        <strong id="contact-name"></strong>
+        <div id="contact-email" class="measured"></div>
+      </div>
+    </div>
+    <h2>Thread khác</h2>
+    <ul id="contact-threads"></ul>
+    <h2>GitHub</h2>
+    <label for="issue-repo">Repo cho kênh này</label>
+    <input id="issue-repo" placeholder="chủ/tên-repo" spellcheck="false" autocomplete="off">
+    <button id="file-issue" class="ghost">Tạo GitHub issue</button>
+    <p class="hint">Mở trang tạo issue đã điền sẵn tiêu đề và đoạn trích. Bạn xem lại rồi tự bấm Submit.</p>
+  </aside>
+</body>
+</html>
